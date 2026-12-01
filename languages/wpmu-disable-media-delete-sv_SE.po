@@ -11,18 +11,10 @@ msgstr ""
 "PO-Revision-Date: 2022-03-28 16:14+0200\n"
 "Language: sv_SE\n"
 "X-Generator: Poedit 3.4.2\n"
-"X-Domain: wpmu-disable-media-delete\n"
+"X-Domain: php\n"
 "X-Poedit-Basepath: ..\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-KeywordsList: __;esc_html__\n"
 "X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: *.js\n"
-
-#: Feedback/DeletionBlockedMessage.php:20
-msgid "Deletion not allowed"
-msgstr "Borttagning inte tillåten"
-
-#: Feedback/DeletionBlockedMessage.php:25
-msgid "Media deletion is disabled on this site. Media files may be shared with another environment and must not be removed from here."
-msgstr "Borttagning av media är inaktiverad på den här webbplatsen. Mediefilerna kan delas med en annan miljö och får inte tas bort härifrån."
+"X-Poedit-SearchPathExcluded-0: *.jsHEAD\n"
