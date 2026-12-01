@@ -1,14 +1,15 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: WPMU disable media delete\n"
-"POT-Creation-Date: 2022-03-28 16:14+0200\n"
-"PO-Revision-Date: 2022-03-28 16:14+0200\n"
+"Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: sv_SE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2022-03-28 16:14+0200\n"
+"PO-Revision-Date: 2022-03-28 16:14+0200\n"
+"Language: sv_SE\n"
 "X-Generator: Poedit 3.4.2\n"
 "X-Domain: wpmu-disable-media-delete\n"
 "X-Poedit-Basepath: ..\n"
@@ -18,22 +19,10 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.js\n"
 
-#. Plugin Name of the plugin/theme
-msgid "WPMU disable media delete"
-msgstr ""
+#: Feedback/DeletionBlockedMessage.php:20
+msgid "Deletion not allowed"
+msgstr "Borttagning inte tillåten"
 
-#. Plugin URI of the plugin/theme
-msgid "https://github.com/thorbrink/wpmu-disable-media-delete"
-msgstr ""
-
-#. Description of the plugin/theme
-msgid "Disable media delete by config. Typically useful in staging environments using same media files as production."
-msgstr ""
-
-#. Author of the plugin/theme
-msgid "Thor Brink @ Helsingborg Stad"
-msgstr ""
-
-#. Author URI of the plugin/theme
-msgid "https://github.com/thorbrink"
-msgstr ""
+#: Feedback/DeletionBlockedMessage.php:25
+msgid "Media deletion is disabled on this site. Media files may be shared with another environment and must not be removed from here."
+msgstr "Borttagning av media är inaktiverad på den här webbplatsen. Mediefilerna kan delas med en annan miljö och får inte tas bort härifrån."

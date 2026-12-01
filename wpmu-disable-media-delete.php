@@ -13,22 +13,28 @@
  * Domain Path:       /languages
  */
 
-// Protect agains direct file access
+use WpmuDisableMediaDelete\App;
+use WpmuDisableMediaDelete\Config\ConstantMediaDeleteConfig;
+use WpService\Implementations\NativeWpService;
+use WpService\Implementations\WpServiceWithTextDomain;
+
+// Protect against direct file access
 if (!defined('WPINC')) {
     die();
 }
 
 define('WPMU_DISABLE_MEDIA_DELETE_PATH', plugin_dir_path(__FILE__));
-define('WPMU_DISABLE_MEDIA_DELETE_URL', plugins_url('', __FILE__));
-define('WPMU_DISABLE_MEDIA_DELETE_TEMPLATE_PATH', WPMU_DISABLE_MEDIA_DELETE_PATH . 'templates/');
 define('WPMU_DISABLE_MEDIA_DELETE_TEXT_DOMAIN', 'wpmu-disable-media-delete');
 
-load_plugin_textdomain(WPMU_DISABLE_MEDIA_DELETE_TEXT_DOMAIN, false, WPMU_DISABLE_MEDIA_DELETE_PATH . '/languages');
-
-require_once WPMU_DISABLE_MEDIA_DELETE_PATH . 'Public.php';
+// Load translations by absolute path, so it works both as a plugin and as a must-use plugin.
+add_action('init', static function (): void {
+    $moFile = WPMU_DISABLE_MEDIA_DELETE_PATH . 'languages/' . WPMU_DISABLE_MEDIA_DELETE_TEXT_DOMAIN . '-' . determine_locale() . '.mo';
+    load_textdomain(WPMU_DISABLE_MEDIA_DELETE_TEXT_DOMAIN, $moFile);
+});
 
 // Register the autoloader
 require __DIR__ . '/vendor/autoload.php';
 
 // Start application
-new WpmuDisableMediaDelete\App();
+$wpService = new WpServiceWithTextDomain(new NativeWpService(), WPMU_DISABLE_MEDIA_DELETE_TEXT_DOMAIN);
+(new App($wpService, new ConstantMediaDeleteConfig()))->addHooks();
