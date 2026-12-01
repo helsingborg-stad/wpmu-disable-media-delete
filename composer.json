@@ -1,5 +1,5 @@
 {
-    "name": "thorbrink/wpmu-disable-media-delete",
+    "name": "helsingborg-stad/wpmu-disable-media-delete",
     "description": "Disable media delete by config. Typically useful in staging environments using same media files as production.",
     "type": "wordpress-plugin",
     "license": "MIT",
