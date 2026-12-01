@@ -33,7 +33,9 @@ add_action('init', static function (): void {
 });
 
 // Register the autoloader
-require __DIR__ . '/vendor/autoload.php';
+if (file_exists(__DIR__ . '/vendor/autoload.php')) {
+    require __DIR__ . '/vendor/autoload.php';
+}
 
 // Start application
 $wpService = new WpServiceWithTextDomain(new NativeWpService(), WPMU_DISABLE_MEDIA_DELETE_TEXT_DOMAIN);
