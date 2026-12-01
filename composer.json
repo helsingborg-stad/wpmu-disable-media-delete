@@ -36,5 +36,6 @@
         "allow-plugins": {
             "carthage-software/mago": true
         }
-    }
+    },
+    "version": "0.2.0"
 }
