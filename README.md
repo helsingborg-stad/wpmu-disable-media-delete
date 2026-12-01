@@ -41,6 +41,7 @@ The plugin returns `false` from the [`pre_delete_attachment`](https://developer.
 | REST API | Core's error response (the attachment cannot be deleted). |
 | AJAX | A JSON error response with the message and HTTP status 403. |
 | Code calling `wp_delete_attachment()` | The call returns `false`. |
+| WP-CLI, cron and front end | No message. `wp_delete_attachment()` returns `false` and the script or request continues. |
 
 The messages are translatable (text domain `wpmu-disable-media-delete`). Swedish is included.
 

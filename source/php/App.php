@@ -34,7 +34,7 @@ class App implements Hookable
     private function createHookables(): array
     {
         $message = new DeletionBlockedMessage($this->wpService);
-        $feedback = new RequestAwareDeletionBlockedFeedback($this->wpService, $message);
+        $feedback = new RequestAwareDeletionBlockedFeedback($this->wpService, $message, PHP_SAPI === 'cli');
 
         return [
             new PreventAttachmentDeletion($this->wpService, $this->config, $feedback),

@@ -45,17 +45,53 @@ class RequestAwareDeletionBlockedFeedbackTest extends TestCase
         static::assertArrayNotHasKey('wpSendJsonError', $wpService->methodCalls);
     }
 
-    private function createFeedback(FakeWpService $wpService): RequestAwareDeletionBlockedFeedback
+    public function testDoesNothingDuringCli(): void
     {
-        return new RequestAwareDeletionBlockedFeedback($wpService, new DeletionBlockedMessage($wpService));
+        $wpService = $this->createWpService();
+
+        $this->createFeedback($wpService, isCli: true)->notify();
+
+        static::assertArrayNotHasKey('wpSendJsonError', $wpService->methodCalls);
+        static::assertArrayNotHasKey('wpDie', $wpService->methodCalls);
     }
 
-    private function createWpService(bool $doingAjax = false, bool $servingRest = false): FakeWpService
+    public function testDoesNothingDuringCron(): void
     {
+        $wpService = $this->createWpService(doingCron: true);
+
+        $this->createFeedback($wpService)->notify();
+
+        static::assertArrayNotHasKey('wpSendJsonError', $wpService->methodCalls);
+        static::assertArrayNotHasKey('wpDie', $wpService->methodCalls);
+    }
+
+    public function testDoesNothingOutsideAdmin(): void
+    {
+        $wpService = $this->createWpService(isAdmin: false);
+
+        $this->createFeedback($wpService)->notify();
+
+        static::assertArrayNotHasKey('wpSendJsonError', $wpService->methodCalls);
+        static::assertArrayNotHasKey('wpDie', $wpService->methodCalls);
+    }
+
+    private function createFeedback(FakeWpService $wpService, bool $isCli = false): RequestAwareDeletionBlockedFeedback
+    {
+        return new RequestAwareDeletionBlockedFeedback($wpService, new DeletionBlockedMessage($wpService), $isCli);
+    }
+
+    private function createWpService(
+        bool $doingAjax = false,
+        bool $servingRest = false,
+        bool $doingCron = false,
+        bool $isAdmin = true,
+    ): FakeWpService {
         return new FakeWpService([
             '__' => static fn(string $text) => $text,
             'wpDoingAjax' => $doingAjax,
             'wpIsServingRestRequest' => $servingRest,
+            'wpDoingCron' => $doingCron,
+            'isAdmin' => $isAdmin,
         ]);
     }
 
