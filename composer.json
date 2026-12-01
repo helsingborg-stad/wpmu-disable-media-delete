@@ -8,7 +8,10 @@
         "test:coverage": "XDEBUG_MODE=coverage vendor/bin/phpunit --coverage-text --show-uncovered-for-coverage-text",
         "lint": "vendor/bin/mago lint",
         "fix": "vendor/bin/mago lint --format-after-fix --fix",
-        "format": "vendor/bin/mago fmt"
+        "format": "vendor/bin/mago fmt",
+        "make-pot": "wp i18n make-pot ./source/php/ languages/wpmu-disable-media-delete.pot",
+        "update-po": "wp i18n update-po ./languages/wpmu-disable-media-delete.pot",
+        "make-mo": "wp i18n make-mo languages/wpmu-disable-media-delete-sv_SE.po"
     },
     "authors": [
         {
