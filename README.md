@@ -69,6 +69,16 @@ composer update-po   # Merge the .pot into the .po files
 composer make-mo     # Compile the Swedish .mo file
 ```
 
+### Continuous integration and releases
+
+- **Pull requests** to `main` run lint and tests on PHP 8.3 and 8.4 (`.github/workflows/test.yml`).
+- **Pushes and merges** to `main` create a new release (`.github/workflows/release.yml`). The version is calculated by [GitVersion](GitVersion.yml) from [Conventional Commits](https://www.conventionalcommits.org/):
+  - `feat:` bumps the minor version.
+  - `fix:`, `docs:`, `chore:`, `refactor:`, `test:`, `build:`, `ci:`, `perf:`, `style:` and `revert:` bump the patch version.
+  - `!` after the type (e.g. `feat!:`) or a `BREAKING CHANGE:` footer bumps the major version.
+
+  The workflow writes the version to the plugin header and commits it to `main`, then creates a tagged GitHub release with generated release notes.
+
 ## License
 
 MIT

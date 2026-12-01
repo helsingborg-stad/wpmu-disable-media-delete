@@ -1,0 +1,28 @@
+name: Bump version and create release
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create release and bump version files
+        uses: helsingborg-stad/release-wp-plugin-action@1.0.3
+        with:
+          php-version: 8.3
+          node-version: 20
