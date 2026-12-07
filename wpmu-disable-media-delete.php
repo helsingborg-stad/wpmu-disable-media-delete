@@ -5,6 +5,7 @@
  * Plugin URI:        https://github.com/thorbrink/wpmu-disable-media-delete
  * Description:       Disable media delete by config. Typically useful in staging environments using same media files as production.
  * Version: 0.2.4
+ * Requires PHP:      8.2
  * Author:            Thor Brink @ Helsingborg Stad
  * Author URI:        https://github.com/thorbrink
  * License:           MIT
