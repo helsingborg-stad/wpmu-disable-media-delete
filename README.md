@@ -10,6 +10,8 @@ With this plugin, you can turn off media deletion in those environments. When th
 
 ## Installation
 
+Requires PHP 8.2 or newer and WPService 3.
+
 Install it with Composer, as a must-use plugin (recommended) or as a regular plugin:
 
 ```bash
